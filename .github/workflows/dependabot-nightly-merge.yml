@@ -16,9 +16,8 @@ on:
     - cron: '0 8 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+# Nothing by default; only the merge job gets write (Scorecard TokenPermissions, 2026-12-18).
+permissions: {}
 
 concurrency:
   group: dependabot-nightly-merge
@@ -27,6 +26,9 @@ concurrency:
 jobs:
   merge:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
     timeout-minutes: 10
     steps:
       - name: Merge the safe ones
